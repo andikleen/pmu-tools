@@ -127,6 +127,12 @@ There are some obsolete tools which are not supported anymore, like simple-pebs.
 These are kept as PMU programming reference, but may need some updates to build
 on newer Linux kernels.
 
+Try the offline interval CSV normalizer: paste perf/toplev interval CSV, press Enter, then Ctrl+D.
+
+Run it now, within your browser:
+
+[![Run now](https://env.now/badges/run-now.svg)](https://env.now/bash+python/gh/andikleen/pmu-tools?entrypoint=interval-normalize.py)
+
 # Recent new features:
 
 * Significant performance optimizations in toplev
