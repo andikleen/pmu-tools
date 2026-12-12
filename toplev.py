@@ -4765,6 +4765,9 @@ def main(args, rest, feat, env, cpu):
     check_exclusive(args, kernel_version)
     runner_list = init_runner_list(kernel_version)
     if len(runner_list) == 0:
+        if args.core:
+            sys.exit("--core %s matches no CPU. Cores are named by kernel core_id: %s" %
+                     (args.core, ",".join(dedup(core_fmt(key_to_coreid(k)) for k in sorted(cpu.cputocore)))))
         sys.exit("No PMUs with matching CPUs found")
     global KEEP_UNREF
     if len(runner_list) > 1 and isinstance(KEEP_UNREF, bool):
